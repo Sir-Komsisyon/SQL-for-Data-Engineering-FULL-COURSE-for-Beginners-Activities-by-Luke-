@@ -1,0 +1,43 @@
+
+--- comparison and logical operators ---
+select 
+  job_id,
+  job_title_short,
+  job_location,
+  job_via,
+  salary_year_avg
+from
+  job_postings_fact
+where
+  (
+    (job_title_short = 'Data Engineer' and salary_year_avg between 75_000 and 100_000) 
+    OR
+    (job_title_short = 'Data Analyst' and salary_year_avg between 100_000 and 125_000)
+  ) 
+  AND
+  (job_location IN  ('Bentonville, AR', 'San Diego, CA')
+  OR
+  job_work_from_home = TRUE
+    
+  )
+
+order by 
+  salary_year_avg desc
+
+limit 50;
+
+
+---NOTES---
+
+/*
+use SFWGHOL
+
+select
+from
+where
+group by
+order by 
+limit
+/*
+
+
